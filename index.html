@@ -1,1 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DP.AI — Premium AI Creative Studio | Proposal</title>
+<style>
+/* ===== FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Outfit:wght@200;300;400;500;600;700;800&display=swap');
 
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+:root{
+  --bg:#04060f;
+  --bg2:#080a18;
+  --blue:#3b82f6;
+  --purple:#8b5cf6;
+  --cyan:#22d3ee;
+  --grad:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 50%,#22d3ee 100%);
+  --grad2:linear-gradient(135deg,#6366f1,#a855f7);
+  --glass:rgba(255,255,255,0.04);
+  --glass-brd:rgba(255,255,255,0.09);
+  --txt:#e8ecf6;
+  --muted:#8b93ad;
+}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  overflow-x:hidden;
+  line-height:1.65;
+}
+::selection{background:var(--purple);color:#fff}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#05070f}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--purple));border-radius:10px}
+
+/* ===== BACKGROUND FX ===== */
+.bg-fx{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
+.orb1{width:520px;height:520px;background:radial-gradient(circle,#3b82f6,transparent 70%);top:-120px;left:-120px}
+.orb2{width:480px;height:480px;background:radial-gradient(circle,#8b5cf6,transparent 70%);bottom:-140px;right:-100px;animation-delay:-6s}
+.orb3{width:400px;height:400px;background:radial-gradient(circle,#22d3ee,transparent 70%);top:40%;left:55%;animation-delay:-11s;opacity:.28}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-50px) scale(1.1)}66%{transform:translate(-40px,40px) scale(.95)}}
+.grid-bg{position:fixed;inset:0;z-index:-1;
+  background-image:linear-gradient(rgba(59,130,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.05) 1px,transparent 1px);
+  background-size:60px 60px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 80%)}
+
+/* particles */
+.particle{position:fixed;width:3px;height:3px;background:#7dd3fc;border-radius:50%;z-index:-1;opacity:.5;box-shadow:0 0 8px #38bdf8;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+
+/* ===== CONTAINER ===== */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:110px 0;position:relative}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 0;transition:.4s}
+nav.scrolled{background:rgba(6,8,18,.75);backdrop-filter:blur(18px);border-bottom:1px solid var(--glass-brd);padding:12px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+.nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;transition:.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--grad);transition:.3s;border-radius:2px}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:9px 22px;border-radius:30px;background:var(--grad);color:#fff!important;font-weight:600}
+.nav-cta::after{display:none}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:26px;height:2.5px;background:#fff;border-radius:2px;transition:.3s}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 34px;border-radius:40px;font-weight:600;font-size:1rem;cursor:pointer;text-decoration:none;border:none;transition:.35s;position:relative;overflow:hidden}
+.btn-grad{background:linear-gradient(135deg,#3b82f6,#8b5cf6,#22d3ee);background-size:200% 200%;color:#fff;box-shadow:0 8px 30px rgba(99,102,241,.4);animation:gradShift 5s ease infinite}
+@keyframes gradShift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.btn-grad:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 14px 40px rgba(139,92,246,.6)}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass-brd);color:#fff;backdrop-filter:blur(10px)}
+.btn-ghost:hover{border-color:var(--purple);background:rgba(139,92,246,.12);transform:translateY(-4px)}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:.6s}
+.btn:hover::before{left:100%}
+
+/* ===== HEADINGS ===== */
+.eyebrow{display:inline-block;font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;padding:7px 18px;border:1px solid rgba(34,211,238,.3);border-radius:30px;background:rgba(34,211,238,.05);margin-bottom:20px}
+.sec-title{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px}
+.sec-title .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-sub{color:var(--muted);font-size:1.05rem;max-width:640px}
+.center{text-align:center}
+.center .sec-sub{margin-left:auto;margin-right:auto}
+.head-wrap{margin-bottom:60px}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border-radius:40px;background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(10px);margin-bottom:28px;font-size:.85rem;color:var(--muted)}
+.hero-badge .pill{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:pulse 2s infinite}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-1px;margin-bottom:24px}
+.hero h1 .g{background:linear-gradient(120deg,#60a5fa,#a855f7,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:640px;margin-bottom:38px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;margin-top:60px;flex-wrap:wrap}
+.stat h3{font-family:'Orbitron',sans-serif;font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{color:var(--muted);font-size:.9rem}
+.tagline{font-family:'Orbitron',sans-serif;letter-spacing:2px;color:var(--cyan);font-size:.9rem;margin-bottom:10px}
+
+/* ===== GLASS CARD ===== */
+.glass{background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(16px);border-radius:22px;transition:.4s;position:relative;overflow:hidden}
+.glass::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent 40%);opacity:0;transition:.4s}
+.glass:hover::before{opacity:1}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-txt p{color:var(--muted);font-size:1.08rem;margin-bottom:26px}
+.services-tags{display:flex;flex-wrap:wrap;gap:12px}
+.tag{padding:10px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-brd);font-size:.9rem;transition:.3s;display:flex;align-items:center;gap:8px}
+.tag:hover{border-color:var(--purple);transform:translateY(-3px);background:rgba(139,92,246,.1)}
+.tag .ic{color:var(--cyan)}
+.about-visual{padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mini-card{padding:24px;text-align:center;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--glass-brd);transition:.4s}
+.mini-card:hover{transform:translateY(-6px);border-color:var(--blue)}
+.mini-card .ic{font-size:2rem;margin-bottom:10px}
+.mini-card h4{font-size:1rem;margin-bottom:4px}
+.mini-card p{font-size:.8rem;color:var(--muted)}
+
+/* ===== PRICING ===== */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;max-width:920px;margin:0 auto}
+.price-card{padding:42px 34px;border-radius:26px}
+.price-card.featured{border:1px solid rgba(139,92,246,.5);box-shadow:0 20px 60px rgba(139,92,246,.2)}
+.price-card.featured::after{content:'MOST POPULAR';position:absolute;top:20px;right:-38px;background:var(--grad);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:1px;padding:6px 44px;transform:rotate(45deg)}
+.price-card:hover{transform:translateY(-10px)}
+.price-plan{font-family:'Orbitron',sans-serif;font-size:1.15rem;color:var(--cyan);margin-bottom:8px}
+.price-name{font-size:1.5rem;font-weight:700;margin-bottom:18px}
+.price-amt{font-size:2.8rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.price-amt small{font-size:1rem;color:var(--muted);font-weight:400;-webkit-text-fill-color:var(--muted)}
+.price-feat{list-style:none;margin:28px 0}
+.price-feat li{padding:9px 0;color:#cdd4e6;font-size:.95rem;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.05)}
+.price-feat li .ck{color:#22c55e;font-weight:700;flex-shrink:0}
+.price-delivery{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--cyan);margin-bottom:24px;padding:6px 14px;background:rgba(34,211,238,.08);border-radius:20px}
+.price-card .btn{width:100%;justify-content:center}
+
+/* ===== ADDITIONAL CHARGES ===== */
+.addon{max-width:820px;margin:0 auto;padding:44px;border-radius:24px;text-align:center;border:1px solid rgba(139,92,246,.3)}
+.addon h3{font-size:1.6rem;margin-bottom:14px}
+.addon p{color:var(--muted);margin-bottom:20px}
+.addon .price{font-family:'Orbitron',sans-serif;font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== WHY / FEATURES ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.feat-card{padding:30px 24px;border-radius:20px;text-align:center}
+.feat-card:hover{transform:translateY(-8px);border-color:var(--purple)}
+.feat-ic{width:60px;height:60px;margin:0 auto 18px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:var(--grad);box-shadow:0 8px 24px rgba(99,102,241,.35)}
+.feat-card h4{font-size:1.05rem}
+
+/* ===== WORKFLOW ===== */
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.flow-card{padding:32px 26px;border-radius:20px;position:relative}
+.flow-card:hover{transform:translateY(-6px);border-color:var(--blue)}
+.flow-num{font-family:'Orbitron',sans-serif;font-size:2.6rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.6;line-height:1;margin-bottom:12px}
+.flow-card h4{font-size:1.15rem;margin-bottom:6px}
+.flow-card p{color:var(--muted);font-size:.9rem}
+
+/* ===== FAQ ===== */
+.faq-wrap{max-width:820px;margin:0 auto}
+.faq-item{border-radius:16px;margin-bottom:16px;overflow:hidden;border:1px solid var(--glass-brd);background:var(--glass);transition:.3s}
+.faq-q{padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1.05rem}
+.faq-q .icn{transition:.4s;color:var(--cyan);font-size:1.5rem;flex-shrink:0}
+.faq-item.open .icn{transform:rotate(45deg)}
+.faq-item.open{border-color:var(--purple)}
+.faq-a{max-height:0;overflow:hidden;transition:.45s ease;padding:0 26px}
+.faq-a p{color:var(--muted);padding-bottom:22px}
+
+/* ===== CTA ===== */
+.cta{text-align:center}
+.cta-box{padding:70px 40px;border-radius:32px;border:1px solid rgba(139,92,246,.3);position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(139,92,246,.15),transparent 60%);animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta-box h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;margin-bottom:20px;position:relative}
+.cta-box h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-box p{color:var(--muted);margin-bottom:34px;position:relative}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ===== FOOTER ===== */
+footer{padding:60px 0 34px;border-top:1px solid var(--glass-brd);background:rgba(4,6,15,.6)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-grid p{color:var(--muted);font-size:.92rem;margin-top:14px;max-width:320px}
+.foot-col h4{margin-bottom:16px;font-size:1rem}
+.foot-col a{display:block;color:var(--muted);text-decoration:none;margin-bottom:10px;transition:.3s;font-size:.92rem}
+.foot-col a:hover{color:var(--cyan);transform:translateX(4px)}
+.socials{display:flex;gap:14px;margin-top:18px}
+.socials a{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--glass-brd);color:#fff;text-decoration:none;transition:.3s}
+.socials a:hover{background:var(--grad);transform:translateY(-4px)}
+.copy{text-align:center;color:var(--muted);font-size:.85rem;padding-top:26px;border-top:1px solid rgba(255,255,255,.05)}
+.tags-badge{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.tags-badge span{color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:1px}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.16,1,.3,1)}
+.reveal.show{opacity:1;transform:none}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:75%;max-width:320px;flex-direction:column;justify-content:center;gap:34px;background:rgba(6,8,18,.97);backdrop-filter:blur(20px);transition:.4s;border-left:1px solid var(--glass-brd)}
+  .nav-links.active{right:0}
+  .burger{display:flex;z-index:1001}
+  .burger.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+  .burger.active span:nth-child(2){opacity:0}
+  .burger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .pricing-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .flow-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:520px){
+  section{padding:80px 0}
+  .feat-grid{grid-template-columns:1fr}
+  .about-visual{grid-template-columns:1fr}
+  .hero-stats{gap:26px}
+  .btn{padding:13px 26px;font-size:.92rem}
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-fx">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <div class="logo"><span class="dot"></span><span>DP.AI</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()">Home</a></li>
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#pricing" onclick="closeMenu()">Pricing</a></li>
+      <li><a href="#why" onclick="closeMenu()">Why Me</a></li>
+      <li><a href="#workflow" onclick="closeMenu()">Workflow</a></li>
+      <li><a href="#faq" onclick="closeMenu()">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Get Proposal</a></li>
+    </ul>
+    <button class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="reveal">
+      <div class="hero-badge"><span class="pill"></span>Available for New Projects</div>
+      <div class="tagline">AI CONTENT CREATOR &nbsp;|&nbsp; AI VIDEO CREATOR</div>
+      <h1>Transform Your Ideas into <span class="g">Premium AI Videos</span></h1>
+      <p class="lead">Professional AI Content Creation and AI Video Production for Brands, Agencies, Businesses and Creators.</p>
+      <div class="hero-btns">
+        <a href="#pricing" class="btn btn-grad">◈ View Pricing</a>
+        <a href="#contact" class="btn btn-ghost">Hire Me</a>
+        <a href="#contact" class="btn btn-ghost">Get Proposal</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3>4K</h3><p>Ultra HD Output</p></div>
+        <div class="stat"><h3>13+</h3><p>AI Services</p></div>
+        <div class="stat"><h3>24h</h3><p>Fast Delivery</p></div>
+        <div class="stat"><h3>100%</h3><p>Commercial Ready</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="head-wrap reveal">
+      <div class="eyebrow">About</div>
+      <h2 class="sec-title">Crafting <span class="g">Cinematic AI Experiences</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-txt reveal">
+        <p>I help brands and agencies create premium AI-powered videos with cinematic visuals, realistic narration, professional editing and social-media-ready content.</p>
+        <div class="services-tags">
+          <div class="tag"><span class="ic">✦</span>AI Video Creation</div>
+          <div class="tag"><span class="ic">✦</span>AI Content Creation</div>
+          <div class="tag"><span class="ic">✦</span>AI Storytelling</div>
+          <div class="tag"><span class="ic">✦</span>AI Product Videos</div>
+          <div class="tag"><span class="ic">✦</span>AI Brand Videos</div>
+          <div class="tag"><span class="ic">✦</span>AI Commercial Ads</div>
+          <div class="tag"><span class="ic">✦</span>AI Social Media Videos</div>
+          <div class="tag"><span class="ic">✦</span>AI Explainer Videos</div>
+          <div class="tag"><span class="ic">✦</span>AI Character Videos</div>
+          <div class="tag"><span class="ic">✦</span>AI Reels & Shorts</div>
+          <div class="tag"><span class="ic">✦</span>AI Voice Narration</div>
+          <div class="tag"><span class="ic">✦</span>AI Lip Synchronization</div>
+          <div class="tag"><span class="ic">✦</span>AI Video Editing</div>
+        </div>
+      </div>
+      <div class="about-visual glass reveal">
+        <div class="mini-card"><div class="ic">🎬</div><h4>Cinematic</h4><p>Film-grade visuals</p></div>
+        <div class="mini-card"><div class="ic">🎙️</div><h4>Realistic Voice</h4><p>Natural narration</p></div>
+        <div class="mini-card"><div class="ic">👄</div><h4>Lip Sync</h4><p>Perfect accuracy</p></div>
+        <div class="mini-card"><div class="ic">⚡</div><h4>Fast Output</h4><p>Rapid turnaround</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="head-wrap center reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2 class="sec-title">Premium <span class="g">AI Video Plans</span></h2>
+      <p class="sec-sub">Transparent per-minute pricing for commercial-quality AI video production.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card glass reveal">
+        <div class="price-plan">PLAN 1</div>
+        <div class="price-name">1080 HD AI Video</div>
+        <div class="price-amt">₹2,500 <small>/ per minute</small></div>
+        <div class="price-delivery" style="margin-top:20px">⚡ Fast Delivery</div>
+        <ul class="price-feat">
+          <li><span class="ck">✔</span>AI Video Generation</li>
+          <li><span class="ck">✔</span>Professional Editing</li>
+          <li><span class="ck">✔</span>AI Voice Narration</li>
+          <li><span class="ck">✔</span>Background Music</li>
+          <li><span class="ck">✔</span>AI Lip Synchronization</li>
+          <li><span class="ck">✔</span>Animated Captions</li>
+          <li><span class="ck">✔</span>Color Enhancement</li>
+          <li><span class="ck">✔</span>Commercial Quality Output</li>
+          <li><span class="ck">✔</span>Full HD 1080p Export</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Choose Plan</a>
+      </div>
+      <div class="price-card featured glass reveal">
+        <div class="price-plan">PLAN 2</div>
+        <div class="price-name">4K Premium AI Video</div>
+        <div class="price-amt">₹5,000 <small>/ per minute</small></div>
+        <div class="price-delivery" style="margin-top:20px">🚀 Priority Delivery</div>
+        <ul class="price-feat">
+          <li><span class="ck">✔</span>Ultra Realistic AI Video</li>
+          <li><span class="ck">✔</span>Premium Cinematic Editing</li>
+          <li><span class="ck">✔</span>AI Voice Narration</li>
+          <li><span class="ck">✔</span>Background Music</li>
+          <li><span class="ck">✔</span>AI Lip Synchronization</li>
+          <li><span class="ck">✔</span>Motion Graphics</li>
+          <li><span class="ck">✔</span>Animated Captions</li>
+          <li><span class="ck">✔</span>Color Grading</li>
+          <li><span class="ck">✔</span>4K Ultra HD Export</li>
+          <li><span class="ck">✔</span>Commercial Ready Quality</li>
+        </ul>
+        <a href="#contact" class="btn btn-grad">Choose Plan</a>
+      </div>
+    </div>
+
+    <!-- ADDITIONAL CHARGES -->
+    <div class="addon glass reveal" style="margin-top:60px">
+      <div class="eyebrow">Additional Editing</div>
+      <h3>Revisions & Extra Editing</h3>
+      <p>Any revision, additional editing, scene changes or content modifications requested after the initial delivery will be charged at:</p>
+      <div class="price">₹500 <span style="font-size:1rem;color:var(--muted)">per revision</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE ME -->
+<section id="why">
+  <div class="container">
+    <div class="head-wrap center reveal">
+      <div class="eyebrow">Why Choose Me</div>
+      <h2 class="sec-title">Built for <span class="g">Premium Results</span></h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card glass reveal"><div class="feat-ic">⚡</div><h4>Fast Delivery</h4></div>
+      <div class="feat-card glass reveal"><div class="feat-ic">💎</div><h4>Premium AI Quality</h4></div>
+      <div class="feat-card glass reveal"><div class="feat-ic">🎙️</div><h4>Realistic AI Voice</h4></div>
+      <div class="feat-card glass reveal"><div class="feat-ic">👄</div><h4>Perfect Lip Sync</h4></div>
+      <div class="feat-card glass reveal"><div class="feat-ic">📜</div><h4>Commercial License Ready</h4></div>
+      <div class="feat-card glass reveal"><div class="feat-ic">🤝</div><h4>Client Friendly Process</h4></div>
+      <div class="feat-card glass reveal"><div class="feat-ic">📺</div><h4>1080 HD & 4K Delivery</h4></div>
+      <div class="feat-card glass reveal"><div class="feat-ic">🎞️</div><h4>Professional Editing</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow">
+  <div class="container">
+    <div class="head-wrap center reveal">
+      <div class="eyebrow">Workflow</div>
+      <h2 class="sec-title">A Seamless <span class="g">Production Process</span></h2>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-card glass reveal"><div class="flow-num">01</div><h4>Client Discussion</h4><p>Understanding your vision, goals and brand identity.</p></div>
+      <div class="flow-card glass reveal"><div class="flow-num">02</div><h4>Script & Content Planning</h4><p>Crafting the story, script and creative direction.</p></div>
+      <div class="flow-card glass reveal"><div class="flow-num">03</div><h4>AI Video Generation</h4><p>Producing cinematic AI visuals and scenes.</p></div>
+      <div class="flow-card glass reveal"><div class="flow-num">04</div><h4>Voice & Lip Sync</h4><p>Realistic narration with perfect lip synchronization.</p></div>
+      <div class="flow-card glass reveal"><div class="flow-num">05</div><h4>Editing & Motion Graphics</h4><p>Professional editing, effects and animated captions.</p></div>
+      <div class="flow-card glass reveal"><div class="flow-num">06</div><h4>Final Delivery</h4><p>High-quality 1080p or 4K commercial-ready export.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="head-wrap center reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="sec-title">Frequently Asked <span class="g">Questions</span></h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">How many revisions are included?<span class="icn">+</span></div>
+        <div class="faq-a"><p>Each project includes reasonable minor adjustments during the review stage. Any additional revisions, scene changes or content modifications after final delivery are charged at ₹500 per revision.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">What is the delivery time?<span class="icn">+</span></div>
+        <div class="faq-a"><p>Standard 1080 HD projects come with Fast Delivery, while 4K Premium projects receive Priority Delivery. Exact timelines depend on video length and complexity — typically within 24–72 hours.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Can you provide 4K videos?<span class="icn">+</span></div>
+        <div class="faq-a"><p>Yes. The 4K Premium AI Video plan delivers ultra-realistic, cinematic 4K Ultra HD output with motion graphics, color grading and commercial-ready quality.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Can you create AI characters?<span class="icn">+</span></div>
+        <div class="faq-a"><p>Absolutely. I create custom AI character videos with realistic expressions, voice narration and perfect lip synchronization for storytelling, brands and social media.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I request extra edits?<span class="icn">+</span></div>
+        <div class="faq-a"><p>Yes, you can request extra edits anytime. Additional editing, revisions or content modifications after delivery are charged at ₹500 per revision.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta" id="contact">
+  <div class="container">
+    <div class="cta-box glass reveal">
+      <div class="eyebrow">Let's Collaborate</div>
+      <h2>Let's Build <span class="g">Amazing AI Videos</span> Together</h2>
+      <p>Ready to elevate your brand with premium AI-powered content? Reach out and let's create something extraordinary.</p>
+      <div class="cta-btns">
+        <a href="mailto:dhruv.learner1@gmail.com?subject=Book%20Project%20-%20AI%20Video" class="btn btn-grad">◈ Book Project</a>
+        <a href="mailto:dhruv.learner1@gmail.com" class="btn btn-ghost">Contact Me</a>
+      </div>
+      <div style="margin-top:34px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.92rem;position:relative">
+        <span>📧 dhruv.learner1@gmail.com</span>
+        <span>📱 +91 97371 82808</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="logo"><span class="dot"></span><span>DP.AI</span></div>
+        <p>Premium AI Creative Studio delivering cinematic AI videos, realistic narration and professional editing for brands, agencies and creators.</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/dhruv-panchal-97b8631a7" target="_blank" title="LinkedIn">in</a>
+          <a href="mailto:dhruv.learner1@gmail.com" title="Email">@</a>
+          <a href="tel:+919737182808" title="Call">☎</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <a href="#about">AI Content Creator</a>
+        <a href="#about">AI Video Creator</a>
+        <a href="#about">AI Storytelling</a>
+        <a href="#pricing">Pricing Plans</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:dhruv.learner1@gmail.com">dhruv.learner1@gmail.com</a>
+        <a href="tel:+919737182808">+91 97371 82808</a>
+        <a href="https://www.linkedin.com/in/dhruv-panchal-97b8631a7" target="_blank">LinkedIn Profile</a>
+      </div>
+    </div>
+    <div class="copy">
+      <div class="tags-badge"><span>AI CONTENT CREATOR</span><span>•</span><span>AI VIDEO CREATOR</span></div>
+      <p style="margin-top:12px">Copyright © 2026 DP.AI — All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40)});
+
+// Mobile menu
+const navLinks=document.getElementById('navLinks'),burger=document.getElementById('burger');
+function toggleMenu(){navLinks.classList.toggle('active');burger.classList.toggle('active')}
+function closeMenu(){navLinks.classList.remove('active');burger.classList.remove('active')}
+
+// FAQ
+function toggleFaq(el){
+  const item=el.parentElement;
+  const ans=item.querySelector('.faq-a');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null});
+  if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),i*60);obs.unobserve(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Particles
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(8+Math.random()*12)+'s';
+  p.style.animationDelay=(Math.random()*10)+'s';
+  const s=1+Math.random()*3;p.style.width=s+'px';p.style.height=s+'px';
+  document.body.appendChild(p);
+}
+</script>
+</body>
+</html>
